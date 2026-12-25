@@ -24,7 +24,7 @@ header p{margin:8px 0 20px;color:var(--bg)}
 header::after{content:"";display:block;height:88px;margin:0 -16px;background:url(assets/cornice.webp) 50% 0/820px 88px}
 /* подпись полки на балке */
 h2{position:relative;z-index:2;display:grid;place-items:center;height:84px;margin:0;background:url(assets/board.webp) 0 0/900px 84px}
-h2 span{display:grid;place-items:center;width:min(352px,92%);height:69px;padding:0 8%;background:url(assets/plate.webp?v=4) 0 0/100% 100%;font:400 clamp(22px,7.6vw,30px)/1 var(--head);text-align:center;white-space:nowrap;text-shadow:0 1px rgba(255,240,195,.7);filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+h2 span{display:grid;place-items:center;width:min(352px,92%);height:69px;padding:0 8%;background:url(assets/plate.webp?v=5) 0 0/100% 100%;font:400 clamp(22px,7.6vw,30px)/1 var(--head);text-align:center;white-space:nowrap;text-shadow:0 1px rgba(255,240,195,.7);filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
 header+section h2{background:none;height:92px;padding-top:4px}
 .row{position:relative;display:flex;align-items:flex-end;height:292px;padding:0 5px}
 .row::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(12,3,0,.88),rgba(12,3,0,.25) 34%,rgba(12,3,0,.3) 70%,rgba(12,3,0,.75))}
@@ -40,11 +40,14 @@ header+section h2{background:none;height:92px;padding-top:4px}
 .sp.my i{display:block}
 .prop{position:absolute;right:22px;bottom:-4px;height:118px}
 /* запретная секция */
-.lock{position:relative;display:block;width:100%;height:292px;overflow:hidden}
-.lock .row{filter:brightness(.42) saturate(.6)}
-.ch{position:absolute;left:50%;top:50%;width:30px;height:620px;margin:-310px -15px;background:url(assets/chain.webp) 50% 0/30px 43px repeat-y;filter:drop-shadow(0 5px 4px rgba(0,0,0,.7))}
-.lock img{position:absolute;left:50%;top:50%;width:132px;transform:translate(-50%,-50%);transition:transform .25s;filter:drop-shadow(0 6px 6px rgba(0,0,0,.6))}
-.lock:hover img,.lock:active img{transform:translate(-50%,-50%) scale(1.05)}
+.lock{position:relative;display:flex;width:100%;aspect-ratio:824/780;overflow:hidden;perspective:900px;background:radial-gradient(60% 55% at 50% 60%,#ffd28a,#a8541c 55%,#2a0e04)}
+.lock img{display:block;width:50%;height:100%;transition:transform .6s cubic-bezier(.3,.7,.3,1);transform-origin:0 50%}
+.lock img+img{transform-origin:100% 50%}
+.lock::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 54% 68.4%,rgba(255,200,110,.55),transparent 13%);animation:glow 3.6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes glow{from{opacity:.25}to{opacity:1}}
+.lock:hover img{transform:rotateY(-5deg)}.lock:hover img+img{transform:rotateY(5deg)}
+.lock.ajar img{transform:rotateY(-24deg)}.lock.ajar img+img{transform:rotateY(24deg)}
+@media(prefers-reduced-motion:reduce){.lock img{transition:none}.lock::after{animation:none}}
 footer{position:relative;z-index:4;margin:0 -14px;padding:32px 24px calc(32px + env(safe-area-inset-bottom));font-size:14px;color:var(--bg);background:linear-gradient(rgba(29,10,3,.35),rgba(29,10,3,.75)),url(assets/plinth.webp) 0 0/540px 100%}
 footer p{margin:0 0 8px}
 /* карточка */
@@ -70,28 +73,27 @@ h3{margin:0 0 8px;font:400 28px/1 var(--head);letter-spacing:-.01em;text-wrap:ba
 <header><h1>Библиотека</h1><p id="cnt"></p></header>
 <div id="lib"></div>
 <section><h2><span>Запретная секция</span></h2>
-<button class="lock" id="lock" aria-label="Запретная секция, пока закрыта"><span class="row" id="dark"></span><span class="ch" style="transform:rotate(56deg)"></span><span class="ch" style="transform:rotate(-56deg)"></span><img src="assets/pechat.webp" alt=""></button></section>
+<button class="lock" id="lock" aria-label="Запретная секция, пока закрыта"><img src="assets/door-l.webp" alt=""><img src="assets/door-r.webp" alt=""></button></section>
 <footer><p>Книги читаются по подписке Яндекс Книг или Литрес, её оформляют на стороне сервиса. Состав подписок может меняться, список проверен 26 декабря 2026.</p><p>Подборка собрана школой, это не реклама. Библиотека не собирает твои данные: закладки хранятся только на этом устройстве.</p></footer>
 </main>
 <dialog id="card" aria-labelledby="ct"></dialog>
-<script src="books.js?v=4"></script>
+<script src="books.js?v=5"></script>
 <script>
 let TG=null;
 function tgInit(){const w=window.Telegram&&Telegram.WebApp;if(!w||!w.platform||w.platform==='unknown')return;TG=w;w.ready();w.expand();try{w.setHeaderColor('#2c0d02');w.setBackgroundColor('#1d0a03')}catch(e){}w.BackButton.onClick(()=>card.close())}
 {
 const $=s=>document.querySelector(s),card=$('#card');window.card=card;
 // переплёты: тёмные и светлые (тёмный текст) чередуются; у каждого цвета два рисунка тиснения
-const DK=['bordo','navy','steel'],LT=['ivory','sky','rose','honey'],perRow=s=>s.books.length>5?Math.ceil(s.books.length/2):5;
+const DK=['bordo','navy','steel','choco'],LT=['ivory','sky','rose'],perRow=s=>s.books.length>5?Math.ceil(s.books.length/2):5;
 const PROP={tipografika:'shtamp',brend:'kompas'};
 const img=(n,c='')=>`--i:url(assets/b/${n+c}.webp)`;
-const all=[];let row=-1,nd=0,nl=0;SHELVES.forEach(s=>s.books.forEach((b,j)=>{const n=all.length;b.id=s.id+'-'+j;b.shelf=s.name;b.t=b.t||b.s;if(j%perRow(s)==0)row++;const own=b.c;b.c=(j%perRow(s)+row)%2?[LT[nl%4],1]:[DK[nd%3]];b.v=1+((b.c[1]?nl++>>2:nd++/3|0)%2);if(own)b.c=[own,LT.includes(own)?1:0];b.h=232+n*17%34;b.w=(b.s.length>20?18.6:15.6)+n*7%4*.35;all.push(b)}));
+const all=[];let row=-1,nd=0,nl=0;SHELVES.forEach(s=>s.books.forEach((b,j)=>{const n=all.length;b.id=s.id+'-'+j;b.shelf=s.name;b.t=b.t||b.s;if(j%perRow(s)==0)row++;const own=b.c;b.c=(j%perRow(s)+row)%2?[LT[nl%3],1]:[DK[nd%4]];b.v=1+((b.c[1]?nl++/3|0:nd++>>2)%2);if(own)b.c=[own,LT.includes(own)?1:0];b.h=232+n*17%34;b.w=(b.s.length>20?18.6:15.6)+n*7%4*.35;all.push(b)}));
 let my=new Set;try{my=new Set(JSON.parse(localStorage.getItem('dsu-books')||'[]'))}catch(e){}
 const save=()=>{try{localStorage.setItem('dsu-books',JSON.stringify([...my]))}catch(e){}};
 const word=n=>n%10==1&&n%100!=11?'книга':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'книги':'книг';
 const by=id=>all.find(b=>b.id==id);
 $('#lib').innerHTML=SHELVES.map(s=>{const k=perRow(s),R=[];for(let i=0;i<s.books.length;i+=k)R.push(s.books.slice(i,i+k));
  return `<section><h2><span>${s.name}</span></h2>${R.map((r,i)=>`${i?'<div class="bd"></div>':''}<div class="row${i?' in':''}">${r.map((b,j)=>`<button class="sp${b.c[1]?' c':''}${r.length<5&&j==r.length-1?' lean':''}${my.has(b.id)?' my':''}" data-b="${b.id}" style="${img(b.c[0]+b.v)};height:${b.h}px;width:${b.w}%" aria-label="${b.t}, ${b.a}"><span>${b.s}</span><i></i></button>`).join('')}${PROP[s.id]?`<img class="prop" src="assets/${PROP[s.id]}.webp" alt="">`:''}</div>`).join('')}</section>`}).join('');
-$('#dark').innerHTML=[0,1,2,0,1,0,2,1].map((c,i)=>`<span class="sp" style="${img(DK[c]+(1+i%2))};height:${225+i*23%40}px;width:${11+i*5%4}%"></span>`).join('');
 $('#cnt').textContent=all.length+' '+word(all.length)+' для дизайнера';
 // подогнать размер названия под корешок
 const fit=()=>document.querySelectorAll('[data-b] span').forEach(s=>{let z=22;s.style.fontSize=z+'px';while(z>12&&(s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1))s.style.fontSize=--z+'px'});
@@ -102,12 +104,12 @@ function open(b){
 }
 document.addEventListener('click',e=>{const t=e.target.closest('[data-b],[data-my],[data-x],#lock,.go a');
  if(e.target==card)return card.close();if(!t)return;
- if(t.id=='lock')show('<div class="top"><img src="assets/pechat.webp" alt="" width="104" height="105"><div><h3 id="ct">Запретная секция</h3><p>Пока под замком</p></div></div><p style="margin:0">Обычные полки открыты всем, а эту мы ещё наполняем. Загляни позже.</p><div class="go"><button data-x>Вернуться к полкам</button></div>');
+ if(t.id=='lock'){t.classList.add('ajar');setTimeout(()=>show('<div class="top"><img src="assets/pechat.webp" alt="" width="104" height="105"><div><h3 id="ct">Запретная секция</h3><p>Нужен ключ</p></div></div><p style="margin:0">Дверца чуть приоткрылась, но дальше не пускает. Ключ к ней появится позже.</p><div class="go"><button data-x>Вернуться к полкам</button></div>'),650)}
  else if(t.dataset.b)open(by(t.dataset.b));
  else if(t.dataset.my){const id=t.dataset.my;my.has(id)?my.delete(id):my.add(id);save();$(`[data-b="${id}"]`).classList.toggle('my',my.has(id));open(by(id))}
  else if('x' in t.dataset)card.close();
  else if(TG&&t.href){e.preventDefault();TG.openLink(t.href)}
 });
-card.addEventListener('close',()=>TG&&TG.BackButton.hide());
+card.addEventListener('close',()=>{$('#lock').classList.remove('ajar');TG&&TG.BackButton.hide()});
 }
 </script></body></html>
