@@ -24,7 +24,7 @@ header p{margin:8px 0 20px;color:var(--bg)}
 header::after{content:"";display:block;height:88px;margin:0 -16px;background:url(assets/cornice.webp) 50% 0/820px 88px}
 /* подпись полки на балке */
 h2{position:relative;z-index:2;display:grid;place-items:center;height:84px;margin:0;background:url(assets/board.webp) 0 0/900px 84px}
-h2 span{display:grid;place-items:center;width:min(352px,92%);height:69px;padding:0 8%;background:url(assets/plate.webp?v=6) 0 0/100% 100%;font:400 clamp(22px,7.6vw,30px)/1 var(--head);text-align:center;white-space:nowrap;text-shadow:0 1px rgba(255,240,195,.7);filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+h2 span{display:grid;place-items:center;width:min(352px,92%);height:69px;padding:0 8%;background:url(assets/plate.webp?v=7) 0 0/100% 100%;font:400 clamp(22px,7.6vw,30px)/1 var(--head);text-align:center;white-space:nowrap;text-shadow:0 1px rgba(255,240,195,.7);filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
 header+section h2{background:none;height:92px;padding-top:4px}
 .row{position:relative;display:flex;align-items:flex-end;height:292px;padding:0 5px}
 .row::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(12,3,0,.88),rgba(12,3,0,.25) 34%,rgba(12,3,0,.3) 70%,rgba(12,3,0,.75))}
@@ -40,15 +40,15 @@ header+section h2{background:none;height:92px;padding-top:4px}
 .sp.my i{display:block}
 .prop{position:absolute;right:22px;bottom:-4px;height:118px}
 /* запретная секция */
-.lock{position:relative;display:flex;width:100%;aspect-ratio:824/780;overflow:hidden;perspective:900px;background:radial-gradient(60% 55% at 50% 60%,#ffd28a,#a8541c 55%,#2a0e04)}
-.lock img{display:block;width:50%;height:100%;transition:transform .6s cubic-bezier(.3,.7,.3,1);transform-origin:0 50%}
+.lock{position:relative;display:flex;width:100%;aspect-ratio:824/780;overflow:hidden;perspective:900px;background:url(assets/inside.webp?v=7) 0 0/100% 100%}
+.lock img{position:relative;display:block;width:50%;height:100%;transition:transform .6s cubic-bezier(.3,.7,.3,1);transform-origin:0 50%}
 .lock img+img{transform-origin:100% 50%}
-.lock::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 53.3% 49.5%,rgba(255,200,110,.55),transparent 13%);animation:glow 3.6s ease-in-out infinite alternate;pointer-events:none}
-@keyframes glow{from{opacity:.25}to{opacity:1}}
+.lock::before{content:"";position:absolute;inset:0;background:radial-gradient(46% 60% at 50% 42%,rgba(255,190,100,.95),transparent);mix-blend-mode:overlay;opacity:.15;transition:opacity .6s}
+.lock.peek::before{opacity:.6}.lock.ajar::before{opacity:1}
 @media(hover:hover){.lock:hover img{transform:rotateY(-7deg)}.lock:hover img+img{transform:rotateY(7deg)}}
 .lock.peek img{transform:rotateY(-14deg)}.lock.peek img+img{transform:rotateY(14deg)}
 .lock.ajar img{transform:rotateY(-24deg)}.lock.ajar img+img{transform:rotateY(24deg)}
-@media(prefers-reduced-motion:reduce){.lock img{transition:none}.lock.peek img,.lock.peek img+img{transform:none}.lock::after{animation:none}}
+@media(prefers-reduced-motion:reduce){.lock img{transition:none}.lock.peek img,.lock.peek img+img{transform:none}.lock::before{transition:none}}
 footer{position:relative;z-index:4;margin:0 -14px;padding:32px 24px calc(32px + env(safe-area-inset-bottom));font-size:14px;color:var(--bg);background:linear-gradient(rgba(29,10,3,.35),rgba(29,10,3,.75)),url(assets/plinth.webp) 0 0/540px 100%}
 footer p{margin:0 0 8px}
 /* карточка */
@@ -74,11 +74,11 @@ h3{margin:0 0 8px;font:400 28px/1 var(--head);letter-spacing:-.01em;text-wrap:ba
 <header><h1>Библиотека</h1><p id="cnt"></p></header>
 <div id="lib"></div>
 <section><h2><span>Запретная секция</span></h2>
-<button class="lock" id="lock" aria-label="Запретная секция, пока закрыта"><img src="assets/door-l.webp?v=6" alt=""><img src="assets/door-r.webp?v=6" alt=""></button></section>
+<button class="lock" id="lock" aria-label="Запретная секция, пока закрыта"><img src="assets/door-l.webp?v=7" alt=""><img src="assets/door-r.webp?v=7" alt=""></button></section>
 <footer><p>Книги читаются по подписке Яндекс Книг или Литрес, её оформляют на стороне сервиса. Состав подписок может меняться, список проверен 26 декабря 2026.</p><p>Подборка собрана школой, это не реклама. Библиотека не собирает твои данные: закладки хранятся только на этом устройстве.</p></footer>
 </main>
 <dialog id="card" aria-labelledby="ct"></dialog>
-<script src="books.js?v=6"></script>
+<script src="books.js?v=7"></script>
 <script>
 let TG=null;
 function tgInit(){const w=window.Telegram&&Telegram.WebApp;if(!w||!w.platform||w.platform==='unknown')return;TG=w;w.ready();w.expand();try{w.setHeaderColor('#2c0d02');w.setBackgroundColor('#1d0a03')}catch(e){}w.BackButton.onClick(()=>card.close())}
@@ -105,7 +105,7 @@ function open(b){
 }
 document.addEventListener('click',e=>{const t=e.target.closest('[data-b],[data-my],[data-x],#lock,.go a');
  if(e.target==card)return card.close();if(!t)return;
- if(t.id=='lock'){t.classList.add('ajar');setTimeout(()=>show('<div class="top"><img src="assets/pechat.webp" alt="" width="104" height="105"><div><h3 id="ct">Запретная секция</h3><p>Нужен ключ</p></div></div><p style="margin:0">Дверца чуть приоткрылась, но дальше не пускает. Ключ к ней появится позже.</p><div class="go"><button data-x>Вернуться к полкам</button></div>'),650)}
+ if(t.id=='lock'){t.classList.add('ajar');setTimeout(()=>show('<div class="top"><img src="assets/klyuch.webp" alt="" width="104" height="91"><div><h3 id="ct">Запретная секция</h3><p>Нужен ключ</p></div></div><p style="margin:0">Дверца чуть приоткрылась, но дальше не пускает. Ключ к ней появится позже.</p><div class="go"><button data-x>Вернуться к полкам</button></div>'),650)}
  else if(t.dataset.b)open(by(t.dataset.b));
  else if(t.dataset.my){const id=t.dataset.my;my.has(id)?my.delete(id):my.add(id);save();$(`[data-b="${id}"]`).classList.toggle('my',my.has(id));open(by(id))}
  else if('x' in t.dataset)card.close();
