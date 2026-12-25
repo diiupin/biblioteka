@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Библиотека Di Sign University</title>
+<meta name="claude:search" content="Прототип мини-приложения Telegram: высокий книжный шкаф для дизайнеров с подписанными полками и кожаными корешками, который листается вниз до запертой запретной секции. Нажатие на книгу открывает карточку с описанием и ссылками на Яндекс Книги и Литрес.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script async src="https://telegram.org/js/telegram-web-app.js" onload="tgInit()"></script>
+<style>
+@font-face{font-family:"Inter Tight";src:url(assets/InterTight-Regular.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(assets/InterTight-Medium.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:Sexsmith;src:url(assets/Sexsmith.woff);font-display:swap}
+:root{color-scheme:light;--bg:#fffbf7;--ink:#2c0d02;--rose:#e07a9a;--pill:rgba(244,201,246,.4);--blue:#e3f0fc;--gold:#ecc987;--head:Sexsmith,"Cormorant Garamond",serif}
+*{box-sizing:border-box;min-width:0}
+html{background:#1d0a03}
+body{margin:0;color:var(--ink);font:16px/1.4 "Inter Tight",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,a{font:inherit;color:inherit;touch-action:manipulation}button{border:0;padding:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+/* шкаф */
+main{position:relative;max-width:440px;margin:auto;padding:0 14px;background:url(assets/back.webp) 25% 0/760px}
+main::before,main::after{content:"";position:absolute;z-index:3;top:86px;bottom:0;width:14px;background:url(assets/post.webp) 0 0/14px 700px}
+main::before{left:0}main::after{right:0;transform:scaleX(-1)}
+header{position:relative;z-index:4;margin:0 -14px;padding:calc(28px + env(safe-area-inset-top)) 16px 0;text-align:center;color:var(--gold);background:url(assets/wood.webp) 50%/600px}
+h1{margin:0;font:400 56px/.9 var(--head);letter-spacing:-.02em}
+header p{margin:8px 0 20px;color:var(--bg)}
+header::after{content:"";display:block;height:88px;margin:0 -16px;background:url(assets/cornice.webp) 50% 0/820px 88px}
+/* подпись полки на балке */
+h2{position:relative;z-index:2;display:grid;place-items:center;height:84px;margin:0;background:url(assets/board.webp) 0 0/900px 84px}
+h2 span{display:grid;place-items:center;width:232px;height:62px;padding:0 24px;background:url(assets/plate.webp) 0 0/100% 100%;font:400 21px/.95 var(--head);text-align:center;text-wrap:balance;text-shadow:0 1px rgba(255,235,180,.5)}
+header+section h2{background:none;height:92px;padding-top:4px}
+.row{position:relative;display:flex;align-items:flex-end;height:292px;padding:0 5px}
+.row::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(12,3,0,.88),rgba(12,3,0,.25) 34%,rgba(12,3,0,.3) 70%,rgba(12,3,0,.75))}
+.row.in{height:276px}
+.bd{height:26px;background:url(assets/board.webp) 0 0/900px 26px;position:relative;z-index:1}
+.sp{position:relative;flex:none;background:var(--i) 0 0/100% 100%;transform-origin:0 100%;transition:transform .25s}
+.sp span{position:absolute;inset:21% 12%;display:grid;place-items:center;writing-mode:vertical-rl;transform:rotate(180deg);font:400 20px/.92 var(--head);text-align:center;text-wrap:balance;color:var(--gold);text-shadow:0 1px 1px rgba(0,0,0,.7)}
+.sp.c span{color:var(--ink);text-shadow:none;inset:19% 14%}
+.sp.lean{margin-left:27px;transform:rotate(-6deg)}
+.sp:not(.lean):hover,.sp:not(.lean):active{transform:translateY(-12px)}
+.sp.lean:hover,.sp.lean:active{transform:translateY(-12px) rotate(-6deg)}
+.sp i{display:none;position:absolute;top:-3px;right:22%;width:11px;height:44px;background:var(--rose);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+.sp.my i{display:block}
+.prop{position:absolute;right:22px;bottom:-4px;height:118px}
+/* запретная секция */
+.lock{position:relative;display:block;width:100%;height:292px;overflow:hidden}
+.lock .row{filter:brightness(.42) saturate(.6)}
+.ch{position:absolute;left:50%;top:50%;width:30px;height:620px;margin:-310px -15px;background:url(assets/chain.webp) 50% 0/30px 43px repeat-y;filter:drop-shadow(0 5px 4px rgba(0,0,0,.7))}
+.lock img{position:absolute;left:50%;top:50%;width:132px;transform:translate(-50%,-50%);transition:transform .25s;filter:drop-shadow(0 6px 6px rgba(0,0,0,.6))}
+.lock:hover img,.lock:active img{transform:translate(-50%,-50%) scale(1.05)}
+footer{position:relative;z-index:4;margin:0 -14px;padding:32px 24px calc(32px + env(safe-area-inset-bottom));font-size:14px;color:var(--bg);background:linear-gradient(rgba(29,10,3,.35),rgba(29,10,3,.75)),url(assets/plinth.webp) 0 0/540px 100%}
+footer p{margin:0 0 8px}
+/* карточка */
+dialog{width:100%;max-width:440px;max-height:92dvh;margin:auto auto 0;padding:24px 16px calc(24px + env(safe-area-inset-bottom));border:0;border-radius:24px 24px 0 0;background:var(--bg);color:var(--ink);overflow-y:auto}
+dialog::backdrop{background:rgba(29,10,3,.7)}
+dialog[open]{animation:up .25s}@keyframes up{from{transform:translateY(60px);opacity:0}}
+.top{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.cov{flex:none;display:flex;flex-direction:column;justify-content:space-between;width:132px;height:189px;padding:24px 16px 22px 22px;border-radius:2px 5px 5px 2px;background:var(--i) 0 0/100% 100%;color:var(--gold);text-align:center;font:400 19px/.95 var(--head);text-wrap:balance;hyphens:auto}
+.cov small{font:400 11px/1.1 "Inter Tight",sans-serif}
+.cov.c{color:var(--ink)}
+h3{margin:0 0 8px;font:400 28px/1 var(--head);letter-spacing:-.01em;text-wrap:balance}
+.top p{margin:0}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:14px}.tags span{padding:4px 10px;border-radius:16px;background:var(--blue)}
+.go{display:grid;gap:8px;margin-top:20px}
+.go a,.go button{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:24px;text-decoration:none;font-weight:500;background:var(--pill)}
+.go a{background:var(--ink);color:var(--bg)}
+.note{margin:12px 0 0;font-size:14px}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:var(--pill);font-size:22px;line-height:1}
+.top>div:last-child{padding-right:36px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<header><h1>Библиотека</h1><p id="cnt"></p></header>
+<div id="lib"></div>
+<section><h2><span>Запретная секция</span></h2>
+<button class="lock" id="lock" aria-label="Запретная секция, пока закрыта"><span class="row" id="dark"></span><span class="ch" style="transform:rotate(56deg)"></span><span class="ch" style="transform:rotate(-56deg)"></span><img src="assets/pechat.webp" alt=""></button></section>
+<footer><p>Книги читаются по подписке Яндекс Книг или Литрес, её оформляют на стороне сервиса. Состав подписок может меняться, список проверен 25 декабря 2026.</p><p>Подборка собрана школой, это не реклама. Библиотека не собирает твои данные: закладки хранятся только на этом устройстве.</p></footer>
+</main>
+<dialog id="card" aria-labelledby="ct"></dialog>
+<script src="books.js"></script>
+<script>
+let TG=null;
+function tgInit(){const w=window.Telegram&&Telegram.WebApp;if(!w||!w.platform||w.platform==='unknown')return;TG=w;w.ready();w.expand();try{w.setHeaderColor('#2c0d02');w.setBackgroundColor('#1d0a03')}catch(e){}w.BackButton.onClick(()=>card.close())}
+{
+const $=s=>document.querySelector(s),card=$('#card');window.card=card;
+// переплёты: имя картинки в assets/b, 1 = светлая ткань (тёмный текст)
+const C=[['red'],['pink',1],['brown'],['cream',1],['navy'],['ochre'],['blue',1],['plum'],['rose',1],['green']];
+const PROP={tipografika:'shtamp',brend:'kompas'};
+const img=(n,c='')=>`--i:url(assets/b/${n+c}.webp)`;
+const all=[];SHELVES.forEach(s=>s.books.forEach((b,j)=>{const n=all.length;b.id=s.id+'-'+j;b.shelf=s.name;b.t=b.t||b.s;b.c=C[n%10];b.h=232+n*17%34;b.w=(b.s.length>20?18.6:15.6)+n*7%4*.35;all.push(b)}));
+let my=new Set;try{my=new Set(JSON.parse(localStorage.getItem('dsu-books')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('dsu-books',JSON.stringify([...my]))}catch(e){}};
+const word=n=>n%10==1&&n%100!=11?'книга':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'книги':'книг';
+const by=id=>all.find(b=>b.id==id);
+$('#lib').innerHTML=SHELVES.map(s=>{const k=s.books.length>5?Math.ceil(s.books.length/2):5,R=[];for(let i=0;i<s.books.length;i+=k)R.push(s.books.slice(i,i+k));
+ return `<section><h2><span>${s.name}</span></h2>${R.map((r,i)=>`${i?'<div class="bd"></div>':''}<div class="row${i?' in':''}">${r.map((b,j)=>`<button class="sp${b.c[1]?' c':''}${r.length<5&&j==r.length-1?' lean':''}${my.has(b.id)?' my':''}" data-b="${b.id}" style="${img(b.c[0])};height:${b.h}px;width:${b.w}%" aria-label="${b.t}, ${b.a}"><span>${b.s}</span><i></i></button>`).join('')}${PROP[s.id]?`<img class="prop" src="assets/${PROP[s.id]}.webp" alt="">`:''}</div>`).join('')}</section>`}).join('');
+$('#dark').innerHTML=[7,9,2,4,0,7,9,4].map((c,i)=>`<span class="sp" style="${img(C[c][0])};height:${225+i*23%40}px;width:${11+i*5%4}%"></span>`).join('');
+$('#cnt').textContent=all.length+' '+word(all.length)+' для дизайнера';
+// подогнать размер названия под корешок
+const fit=()=>document.querySelectorAll('[data-b] span').forEach(s=>{let z=22;s.style.fontSize=z+'px';while(z>12&&(s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1))s.style.fontSize=--z+'px'});
+fit();document.fonts.ready.then(fit);let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fit,150)});
+function show(h){card.innerHTML='<button class="x" data-x aria-label="Закрыть">×</button>'+h;if(!card.open)card.showModal();card.scrollTop=0;if(TG)TG.BackButton.show()}
+function open(b){
+ show(`<div class="top"><div class="cov${b.c[1]?' c':''}" style="${img(b.c[0],'-c')}" aria-hidden="true"><span>${b.s}</span><small>${b.a}</small></div><div><h3 id="ct">${b.t}</h3><p>${b.a}</p><div class="tags"><span>${b.age}</span><span>${b.shelf}</span></div></div></div><p style="margin:0">${b.d}</p>${b.n?'<p class="note">В книге упоминаются наркотики. Их незаконное потребление вредит здоровью, а незаконный оборот запрещён и влечёт ответственность.</p>':''}<div class="go">${b.y?`<a target="_blank" rel="noopener" href="${Y+b.y}">Яндекс Книги${b.yn?', '+b.yn:''}</a>`:''}${b.l?`<a target="_blank" rel="noopener" href="${L+b.l}">Литрес${b.ln?', '+b.ln:''}</a>`:''}<button data-my="${b.id}">${my.has(b.id)?'Убрать закладку':'Положить закладку'}</button></div>`);
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-b],[data-my],[data-x],#lock,.go a');
+ if(e.target==card)return card.close();if(!t)return;
+ if(t.id=='lock')show('<div class="top"><img src="assets/pechat.webp" alt="" width="104" height="105"><div><h3 id="ct">Запретная секция</h3><p>Пока под замком</p></div></div><p style="margin:0">Обычные полки открыты всем, а эту мы ещё наполняем. Загляни позже.</p><div class="go"><button data-x>Вернуться к полкам</button></div>');
+ else if(t.dataset.b)open(by(t.dataset.b));
+ else if(t.dataset.my){const id=t.dataset.my;my.has(id)?my.delete(id):my.add(id);save();$(`[data-b="${id}"]`).classList.toggle('my',my.has(id));open(by(id))}
+ else if('x' in t.dataset)card.close();
+ else if(TG&&t.href){e.preventDefault();TG.openLink(t.href)}
+});
+card.addEventListener('close',()=>TG&&TG.BackButton.hide());
+}
+</script></body></html>

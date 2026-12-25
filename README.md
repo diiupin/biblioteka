@@ -1,1 +1,3 @@
-# biblioteka
+# Библиотека Di Sign University
+
+Мини-приложение Telegram: полка с книгами для дизайнеров. Список книг лежит в `books.js`.
