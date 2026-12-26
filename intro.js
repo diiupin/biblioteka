@@ -7,7 +7,7 @@ function intro(){
 <p>Более 50 книг для дизайнера: основы и типографика, цвет и бренд, клиенты и мышление, история искусства и романы.</p>
 <p>Возьми книгу с полки: внутри описание, чем она пригодится, и ссылка на Литрес или Яндекс Книги. Подписка сервиса оплачивается отдельно.</p>
 <p class="tease">А в самом низу есть запретная секция…</p><button type="button" autofocus>Войти в библиотеку</button></div>`;
- document.body.append(d);d.showModal();document.documentElement.style.overflow='hidden';
+ document.body.append(d);typo(d);d.showModal();document.documentElement.style.overflow='hidden';
  const cv=d.querySelector('canvas'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  let gl,u={},raf,t0=0,done=false;
  const finish=()=>{if(done)return;done=true;try{localStorage.setItem(KEY,'1')}catch(e){}scrollTo(0,0);d.classList.add('out');
@@ -16,7 +16,7 @@ function intro(){
  d.querySelector('button').onclick=()=>{if(calm||!gl)return finish();if(!t0){t0=performance.now();d.classList.add('go')}};
  // фото зала: дальний план, пол в перспективе и повторы ближнего пролёта с колоннами на своих глубинах
  const load=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
- Promise.all([load('assets/hall.webp?v=14'),load('assets/hall-card.webp?v=14')]).then(imgs=>{if(done)return;gl=cv.getContext('webgl',{antialias:false});if(!gl)return;
+ Promise.all([load('assets/hall.webp?v=15'),load('assets/hall-card.webp?v=15')]).then(imgs=>{if(done)return;gl=cv.getContext('webgl',{antialias:false});if(!gl)return;
   const pr=gl.createProgram();
   [[gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}'],
    [gl.FRAGMENT_SHADER,`precision highp float;uniform sampler2D t,f;uniform vec2 r;uniform float s,d,top;
