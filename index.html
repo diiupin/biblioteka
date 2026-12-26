@@ -84,7 +84,7 @@ h3{margin:0 0 8px;font:400 28px/1 var(--head);letter-spacing:-.01em;text-wrap:ba
 .top>div:last-child{padding-right:36px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main>
-<header><h1>Библиотека</h1><p id="cnt"></p><img src="assets/taksa.webp?v=13" alt="" width="93" height="50"><div class="friz"></div></header>
+<header><h1>Библиотека</h1><p id="cnt"></p><img src="assets/taksa.webp?v=14" alt="" width="93" height="50"><div class="friz"></div></header>
 <div id="lib"></div>
 <section><h2><span>Запретная секция</span></h2>
 <button class="lock" id="lock" aria-label="Запретная секция, пока закрыта"><img src="assets/door-l.webp?v=9" alt=""><img src="assets/door-r.webp?v=9" alt=""></button></section>
@@ -93,7 +93,7 @@ h3{margin:0 0 8px;font:400 28px/1 var(--head);letter-spacing:-.01em;text-wrap:ba
 <dialog id="card" aria-labelledby="ct"></dialog>
 <script>
 // самообновление: при каждой правке увеличить число здесь и в version.txt
-const V='13';
+const V='14';
 fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():V).then(n=>{n=n.trim();if(!/^\d+$/.test(n)||+n<=+V)return;try{if(sessionStorage.getItem('dsu-v')==n)return;sessionStorage.setItem('dsu-v',n)}catch(e){return}location.replace(location.pathname+'?v='+n+location.hash)}).catch(()=>{});
 </script>
 <script src="books.js?v=9"></script>
@@ -134,4 +134,4 @@ let pk;addEventListener('scroll',()=>{const l=$('#lock'),q=l.getBoundingClientRe
 card.addEventListener('close',()=>{$('#lock').classList.remove('ajar');TG&&TG.BackButton.hide()});
 }
 </script>
-<script src="intro.js?v=13"></script></body></html>
+<script src="intro.js?v=14"></script></body></html>
