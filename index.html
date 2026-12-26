@@ -79,15 +79,16 @@ dialog[open]{animation:up .25s}@keyframes up{from{transform:translateY(60px);opa
 .cov.c{color:var(--ink)}
 h3{margin:0 0 8px;font:400 28px/1 var(--head);letter-spacing:-.01em;text-wrap:balance}
 .top p{margin:0}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:14px}.tags span{padding:4px 10px;border-radius:16px;background:var(--blue)}
+.rec{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;margin:0 0 16px;background:url(assets/plate.webp) 50%/104% 112%;border-radius:4px;font:400 24px/1 var(--head)}.rec svg{fill:var(--ink);flex:none}
 .go{display:grid;gap:8px;margin-top:20px}
 .go a,.go button{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:24px;text-decoration:none;font-weight:500;background:var(--pill)}
 .go a{background:var(--ink);color:var(--bg)}
 .note{margin:12px 0 0;font-size:14px}
 .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:var(--pill);font-size:22px;line-height:1}
-.top>div:last-child{padding-right:36px}
+.top>div:last-child{padding-right:44px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main>
-<header><h1>Библиотека <span>Di Sign University</span></h1><img src="assets/taksa.webp?v=17" alt="" width="93" height="50"><div class="friz"></div></header>
+<header><h1>Библиотека <span>Di Sign University</span></h1><img src="assets/taksa.webp?v=18" alt="" width="93" height="50"><div class="friz"></div></header>
 <div id="lib"></div>
 <section><h2><span>Запретная секция</span></h2>
 <button class="lock" id="lock" aria-label="Запретная секция, пока закрыта"><img src="assets/door-l.webp?v=9" alt=""><img src="assets/door-r.webp?v=9" alt=""></button></section>
@@ -96,11 +97,11 @@ h3{margin:0 0 8px;font:400 28px/1 var(--head);letter-spacing:-.01em;text-wrap:ba
 <dialog id="card" aria-labelledby="ct"></dialog>
 <script>
 // самообновление: при каждой правке увеличить число здесь и в version.txt
-const V='17';
+const V='18';
 fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():V).then(n=>{n=n.trim();if(!/^\d+$/.test(n)||+n<=+V)return;try{if(sessionStorage.getItem('dsu-v')==n)return;sessionStorage.setItem('dsu-v',n)}catch(e){return}location.replace(location.pathname+'?v='+n+location.hash)}).catch(()=>{});
 </script>
-<script src="typo.js?v=17"></script>
-<script src="books.js?v=9"></script>
+<script src="typo.js?v=18"></script>
+<script src="books.js?v=18"></script>
 <script>
 let TG=null;
 function tgInit(){const w=window.Telegram&&Telegram.WebApp;if(!w||!w.platform||w.platform==='unknown')return;TG=w;w.ready();w.expand();try{w.setHeaderColor('#2c0d02');w.setBackgroundColor('#1d0a03')}catch(e){}w.BackButton.onClick(()=>card.close())}
@@ -110,7 +111,7 @@ const $=s=>document.querySelector(s),card=$('#card');window.card=card;
 const DK=['bordo','navy','steel','choco'],LT=['ivory','sky','rose'],perRow=s=>s.books.length>5?Math.ceil(s.books.length/2):5;
 const PROP={tipografika:'shtamp',brend:'kompas'};
 const img=(n,c='')=>`--i:url(assets/b/${n+c}.webp)`;
-const all=[];let row=-1,nd=0,nl=0;SHELVES.forEach(s=>s.books.forEach((b,j)=>{const n=all.length;b.id=s.id+'-'+j;b.shelf=s.name;b.t=b.t||b.s;if(j%perRow(s)==0)row++;const own=b.c;b.c=(j%perRow(s)+row)%2?[LT[nl%3],1]:[DK[nd%4]];b.v=1+((b.c[1]?nl++/3|0:nd++>>2)%2);if(own)b.c=[own,LT.includes(own)?1:0];b.h=232+n*17%34;b.w=(b.s.length>20?18.6:15.6)+n*7%4*.35;all.push(b)}));
+const all=[];let row=-1,nd=0,nl=0;SHELVES.forEach(s=>s.books.forEach((b,j)=>{const n=all.length;b.id=b.id||s.id+'-'+j;b.shelf=s.name;b.t=b.t||b.s;if(j%perRow(s)==0)row++;const own=b.c;b.c=(j%perRow(s)+row)%2?[LT[nl%3],1]:[DK[nd%4]];b.v=1+((b.c[1]?nl++/3|0:nd++>>2)%2);if(own)b.c=[own,LT.includes(own)?1:0];b.h=232+n*17%34;b.w=(b.s.length>20?18.6:15.6)+n*7%4*.35;all.push(b)}));
 let my=new Set;try{my=new Set(JSON.parse(localStorage.getItem('dsu-books')||'[]'))}catch(e){}
 const save=()=>{try{localStorage.setItem('dsu-books',JSON.stringify([...my]))}catch(e){}};
 const word=n=>n%10==1&&n%100!=11?'книга':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'книги':'книг';
@@ -123,7 +124,7 @@ const fit=()=>document.querySelectorAll('[data-b] span').forEach(s=>{let z=22;s.
 fit();document.fonts.ready.then(fit);let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fit,150)});
 function show(h){card.innerHTML='<button class="x" data-x aria-label="Закрыть">×</button>'+h;if(!card.open)card.showModal();typo(card);card.scrollTop=0;if(TG)TG.BackButton.show()}
 function open(b){
- show(`<div class="top"><div class="cov${b.c[1]?' c':''}" style="${img(b.c[0],'-c')}" aria-hidden="true"><span>${b.s}</span><small>${b.a}</small></div><div><h3 id="ct">${b.t}</h3><p>${b.a}</p><div class="tags"><span>${b.age}</span><span>${b.shelf}</span></div></div></div><p class="lead">${b.d}</p><p class="more">${b.m}</p><div class="use"><b>Чем полезна дизайнеру</b><p>${b.u}</p></div>${b.n?'<p class="note">В книге упоминаются наркотики. Их незаконное потребление вредит здоровью, а незаконный оборот запрещён и влечёт ответственность.</p>':''}<div class="go">${b.y?`<a target="_blank" rel="noopener" href="${Y+b.y}">Яндекс Книги${b.yn?', '+b.yn:''}</a>`:''}${b.l?`<a target="_blank" rel="noopener" href="${L+b.l}">Литрес${b.ln?', '+b.ln:''}</a>`:''}<button data-my="${b.id}">${my.has(b.id)?'Убрать закладку':'Положить закладку'}</button></div>`);
+ show(`<div class="top"><div class="cov${b.c[1]?' c':''}" style="${img(b.c[0],'-c')}" aria-hidden="true"><span>${b.s}</span><small>${b.a}</small></div><div><h3 id="ct">${b.t}</h3><p>${b.a}</p><div class="tags"><span>${b.age}</span><span>${b.shelf}</span></div></div></div>${b.r?'<p class="rec"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg>Рекомендация Дианы</p>':''}<p class="lead">${b.d}</p><p class="more">${b.m}</p><div class="use"><b>Чем полезна дизайнеру</b><p>${b.u}</p></div>${b.n?'<p class="note">В книге упоминаются наркотики. Их незаконное потребление вредит здоровью, а незаконный оборот запрещён и влечёт ответственность.</p>':''}<div class="go">${b.y?`<a target="_blank" rel="noopener" href="${Y+b.y}">Яндекс Книги${b.yn?', '+b.yn:''}</a>`:''}${b.l?`<a target="_blank" rel="noopener" href="${L+b.l}">Литрес${b.ln?', '+b.ln:''}</a>`:''}<button data-my="${b.id}">${my.has(b.id)?'Убрать закладку':'Положить закладку'}</button></div>`);
 }
 document.addEventListener('click',e=>{const t=e.target.closest('[data-b],[data-my],[data-x],#lock,.go a,footer a');
  if(e.target==card)return card.close();if(!t)return;
@@ -138,4 +139,4 @@ let pk;addEventListener('scroll',()=>{const l=$('#lock'),q=l.getBoundingClientRe
 card.addEventListener('close',()=>{$('#lock').classList.remove('ajar');TG&&TG.BackButton.hide()});
 }
 </script>
-<script src="intro.js?v=17"></script></body></html>
+<script src="intro.js?v=18"></script></body></html>
