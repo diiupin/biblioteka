@@ -57,6 +57,17 @@ footer p{margin:0 0 8px}
 dialog{width:100%;max-width:440px;max-height:92dvh;margin:auto auto 0;padding:24px 16px calc(24px + env(safe-area-inset-bottom));border:0;border-radius:24px 24px 0 0;background:var(--bg);color:var(--ink);overflow-y:auto}
 dialog h3{overflow-wrap:anywhere;hyphens:auto}.top>div{min-width:0}
 .lead,.more,.use p{margin:0;line-height:1.5}.lead{font-weight:500}.more{margin-top:12px}.use{margin-top:16px;padding:12px 16px;border-radius:16px;background:var(--blue)}.use b{display:block;margin-bottom:4px;font-weight:500}
+.again{display:block;min-height:44px;margin:8px 0 0;text-decoration:underline;color:var(--bg)}
+/* вход */
+#intro{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#1d0a03;color:var(--bg);overflow:hidden;animation:none;transition:opacity .6s}
+#intro.out{opacity:0;pointer-events:none}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}#intro canvas.on{opacity:1}
+#intro .in{position:absolute;inset:auto 0 0;padding:96px max(24px,calc(50% - 196px)) calc(24px + env(safe-area-inset-bottom));max-height:100%;overflow-y:auto;text-align:center;background:linear-gradient(transparent,rgba(29,10,3,.86) 92px,#1d0a03);transition:opacity .5s,transform .5s}
+#intro.go .in{opacity:0;transform:translateY(40px);pointer-events:none}
+#intro h2{display:block;height:auto;margin:0 0 12px;background:none;color:var(--gold);font:400 40px/.95 var(--head)}
+#intro p{margin:0 0 10px;line-height:1.45}#intro .tease{color:var(--gold)}
+#intro button{width:100%;min-height:52px;margin-top:10px;border-radius:24px;background:var(--bg);color:var(--ink);font-weight:500}
+@media(max-height:700px){#intro .in{padding-top:40px;background:linear-gradient(transparent,rgba(29,10,3,.86) 36px,#1d0a03)}#intro h2{font-size:30px}#intro p{font-size:14px;line-height:1.35;margin-bottom:8px}}
 dialog::backdrop{background:rgba(29,10,3,.7)}
 dialog[open]{animation:up .25s}@keyframes up{from{transform:translateY(60px);opacity:0}}
 .top{display:flex;gap:16px;align-items:center;margin-bottom:16px}
@@ -73,16 +84,16 @@ h3{margin:0 0 8px;font:400 28px/1 var(--head);letter-spacing:-.01em;text-wrap:ba
 .top>div:last-child{padding-right:36px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main>
-<header><h1>Библиотека</h1><p id="cnt"></p><img src="assets/taksa.webp?v=11" alt="" width="93" height="50"><div class="friz"></div></header>
+<header><h1>Библиотека</h1><p id="cnt"></p><img src="assets/taksa.webp?v=12" alt="" width="93" height="50"><div class="friz"></div></header>
 <div id="lib"></div>
 <section><h2><span>Запретная секция</span></h2>
 <button class="lock" id="lock" aria-label="Запретная секция, пока закрыта"><img src="assets/door-l.webp?v=9" alt=""><img src="assets/door-r.webp?v=9" alt=""></button></section>
-<footer><p>Книги читаются по подписке Яндекс Книг или Литрес, её оформляют на стороне сервиса. Состав подписок может меняться, список проверен 26 декабря 2026.</p><p>Подборка собрана школой, это не реклама. Библиотека не собирает твои данные: закладки хранятся только на этом устройстве.</p></footer>
+<footer><p>Книги читаются по подписке Яндекс Книг или Литрес, её оформляют на стороне сервиса. Состав подписок может меняться, список проверен 26 декабря 2026.</p><p>Подборка собрана школой, это не реклама. Библиотека не собирает твои данные: закладки хранятся только на этом устройстве.</p><button type="button" class="again" id="again">О библиотеке: пройти по залу ещё раз</button></footer>
 </main>
 <dialog id="card" aria-labelledby="ct"></dialog>
 <script>
 // самообновление: при каждой правке увеличить число здесь и в version.txt
-const V='11';
+const V='12';
 fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():V).then(n=>{n=n.trim();if(!/^\d+$/.test(n)||+n<=+V)return;try{if(sessionStorage.getItem('dsu-v')==n)return;sessionStorage.setItem('dsu-v',n)}catch(e){return}location.replace(location.pathname+'?v='+n+location.hash)}).catch(()=>{});
 </script>
 <script src="books.js?v=9"></script>
@@ -122,4 +133,5 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-b],[data-m
 let pk;addEventListener('scroll',()=>{const l=$('#lock'),q=l.getBoundingClientRect();if(q.top>innerHeight*.85||q.bottom<0)return;l.classList.add('peek');clearTimeout(pk);pk=setTimeout(()=>l.classList.remove('peek'),450)},{passive:true});
 card.addEventListener('close',()=>{$('#lock').classList.remove('ajar');TG&&TG.BackButton.hide()});
 }
-</script></body></html>
+</script>
+<script src="intro.js?v=12"></script></body></html>
