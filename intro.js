@@ -4,7 +4,7 @@ const KEY='dsu-intro';
 function intro(){
  const d=document.createElement('dialog');d.id='intro';d.setAttribute('aria-labelledby','it');
  d.innerHTML=`<canvas aria-hidden="true"></canvas><div class="in"><h2 id="it">Библиотека<br>Di Sign University</h2>
-<p>${document.querySelector('#cnt').textContent}: основы и типографика, цвет и бренд, клиенты и мышление, история искусства и романы.</p>
+<p>Более 50 книг для дизайнера: основы и типографика, цвет и бренд, клиенты и мышление, история искусства и романы.</p>
 <p>Возьми книгу с полки: внутри описание, чем она пригодится, и ссылка на Литрес или Яндекс Книги. Подписка сервиса оплачивается отдельно.</p>
 <p class="tease">А в самом низу есть запретная секция…</p><button type="button" autofocus>Войти в библиотеку</button></div>`;
  document.body.append(d);d.showModal();document.documentElement.style.overflow='hidden';

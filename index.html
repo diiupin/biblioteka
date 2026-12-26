@@ -84,7 +84,7 @@ h3{margin:0 0 8px;font:400 28px/1 var(--head);letter-spacing:-.01em;text-wrap:ba
 .top>div:last-child{padding-right:36px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main>
-<header><h1>Библиотека</h1><p id="cnt"></p><img src="assets/taksa.webp?v=12" alt="" width="93" height="50"><div class="friz"></div></header>
+<header><h1>Библиотека</h1><p id="cnt"></p><img src="assets/taksa.webp?v=13" alt="" width="93" height="50"><div class="friz"></div></header>
 <div id="lib"></div>
 <section><h2><span>Запретная секция</span></h2>
 <button class="lock" id="lock" aria-label="Запретная секция, пока закрыта"><img src="assets/door-l.webp?v=9" alt=""><img src="assets/door-r.webp?v=9" alt=""></button></section>
@@ -93,7 +93,7 @@ h3{margin:0 0 8px;font:400 28px/1 var(--head);letter-spacing:-.01em;text-wrap:ba
 <dialog id="card" aria-labelledby="ct"></dialog>
 <script>
 // самообновление: при каждой правке увеличить число здесь и в version.txt
-const V='12';
+const V='13';
 fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():V).then(n=>{n=n.trim();if(!/^\d+$/.test(n)||+n<=+V)return;try{if(sessionStorage.getItem('dsu-v')==n)return;sessionStorage.setItem('dsu-v',n)}catch(e){return}location.replace(location.pathname+'?v='+n+location.hash)}).catch(()=>{});
 </script>
 <script src="books.js?v=9"></script>
@@ -113,7 +113,7 @@ const word=n=>n%10==1&&n%100!=11?'книга':n%10>1&&n%10<5&&(n%100<10||n%100>2
 const by=id=>all.find(b=>b.id==id);
 $('#lib').innerHTML=SHELVES.map(s=>{const k=perRow(s),R=[];for(let i=0;i<s.books.length;i+=k)R.push(s.books.slice(i,i+k));
  return `<section><h2><span>${s.name}</span></h2>${R.map((r,i)=>`${i?'<div class="bd"></div>':''}<div class="row${i?' in':''}">${r.map((b,j)=>`<button class="sp${b.c[1]?' c':''}${r.length<5&&j==r.length-1?' lean':''}${my.has(b.id)?' my':''}" data-b="${b.id}" style="${img(b.c[0]+b.v)};height:${b.h}px;width:${b.w}%" aria-label="${b.t}, ${b.a}"><span>${b.s}</span><i></i></button>`).join('')}${PROP[s.id]?`<img class="prop" src="assets/${PROP[s.id]}.webp" alt="">`:''}</div>`).join('')}</section>`}).join('');
-$('#cnt').textContent=all.length+' '+word(all.length)+' для дизайнера';
+$('#cnt').textContent='Более 50 книг для дизайнера';
 // подогнать размер названия под корешок
 const fit=()=>document.querySelectorAll('[data-b] span').forEach(s=>{let z=22;s.style.fontSize=z+'px';while(z>12&&(s.scrollHeight>s.clientHeight+1||s.scrollWidth>s.clientWidth+1))s.style.fontSize=--z+'px'});
 fit();document.fonts.ready.then(fit);let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fit,150)});
@@ -134,4 +134,4 @@ let pk;addEventListener('scroll',()=>{const l=$('#lock'),q=l.getBoundingClientRe
 card.addEventListener('close',()=>{$('#lock').classList.remove('ajar');TG&&TG.BackButton.hide()});
 }
 </script>
-<script src="intro.js?v=12"></script></body></html>
+<script src="intro.js?v=13"></script></body></html>
