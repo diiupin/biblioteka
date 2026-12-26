@@ -53,6 +53,8 @@ header+section h2{background:none;height:92px;padding-top:4px}
 @media(prefers-reduced-motion:reduce){.lock img{transition:none}.lock.peek img,.lock.peek img+img{transform:none}.lock::before{transition:none}}
 footer{position:relative;z-index:4;margin:0 -14px;padding:32px 24px calc(32px + env(safe-area-inset-bottom));font-size:14px;color:var(--bg);background:linear-gradient(rgba(29,10,3,.35),rgba(29,10,3,.75)),url(assets/plinth.webp) 0 0/540px 100%}
 footer p{margin:0 0 8px}
+footer .me{margin:16px 0 0}
+footer .me a{display:inline-block;min-height:44px;line-height:44px;color:var(--bg);text-decoration:underline}
 /* карточка */
 dialog{width:100%;max-width:440px;max-height:92dvh;margin:auto auto 0;padding:24px 16px calc(24px + env(safe-area-inset-bottom));border:0;border-radius:24px 24px 0 0;background:var(--bg);color:var(--ink);overflow-y:auto}
 dialog h3{overflow-wrap:anywhere;hyphens:auto}.top>div{min-width:0}
@@ -85,19 +87,19 @@ h3{margin:0 0 8px;font:400 28px/1 var(--head);letter-spacing:-.01em;text-wrap:ba
 .top>div:last-child{padding-right:36px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main>
-<header><h1>Библиотека</h1><p id="cnt"></p><img src="assets/taksa.webp?v=15" alt="" width="93" height="50"><div class="friz"></div></header>
+<header><h1>Библиотека</h1><p id="cnt"></p><img src="assets/taksa.webp?v=16" alt="" width="93" height="50"><div class="friz"></div></header>
 <div id="lib"></div>
 <section><h2><span>Запретная секция</span></h2>
 <button class="lock" id="lock" aria-label="Запретная секция, пока закрыта"><img src="assets/door-l.webp?v=9" alt=""><img src="assets/door-r.webp?v=9" alt=""></button></section>
-<footer><p>Книги читаются по подписке Яндекс Книг или Литрес, её оформляют на стороне сервиса. Состав подписок может меняться, список проверен 26 декабря 2026.</p><p>Подборка собрана школой, это не реклама. Библиотека не собирает твои данные: закладки хранятся только на этом устройстве.</p><button type="button" class="again" id="again">О библиотеке: пройти по залу ещё раз</button></footer>
+<footer><p>Книги читаются по подписке Яндекс Книг или Литрес, её оформляют на стороне сервиса. Состав подписок может меняться, список проверен 26 декабря 2026.</p><p>Подборка собрана школой, это не реклама. Библиотека не собирает твои данные: закладки хранятся только на этом устройстве.</p><p class="me">Написать мне: <a target="_blank" rel="noopener" href="https://t.me/diuuupin">@diuuupin</a><br>Наш сайт: <a target="_blank" rel="noopener" href="https://disignuniversity.ru">disignuniversity.ru</a></p><button type="button" class="again" id="again">О библиотеке: пройти по залу ещё раз</button></footer>
 </main>
 <dialog id="card" aria-labelledby="ct"></dialog>
 <script>
 // самообновление: при каждой правке увеличить число здесь и в version.txt
-const V='15';
+const V='16';
 fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():V).then(n=>{n=n.trim();if(!/^\d+$/.test(n)||+n<=+V)return;try{if(sessionStorage.getItem('dsu-v')==n)return;sessionStorage.setItem('dsu-v',n)}catch(e){return}location.replace(location.pathname+'?v='+n+location.hash)}).catch(()=>{});
 </script>
-<script src="typo.js?v=15"></script>
+<script src="typo.js?v=16"></script>
 <script src="books.js?v=9"></script>
 <script>
 let TG=null;
@@ -124,17 +126,17 @@ function show(h){card.innerHTML='<button class="x" data-x aria-label="Закры
 function open(b){
  show(`<div class="top"><div class="cov${b.c[1]?' c':''}" style="${img(b.c[0],'-c')}" aria-hidden="true"><span>${b.s}</span><small>${b.a}</small></div><div><h3 id="ct">${b.t}</h3><p>${b.a}</p><div class="tags"><span>${b.age}</span><span>${b.shelf}</span></div></div></div><p class="lead">${b.d}</p><p class="more">${b.m}</p><div class="use"><b>Чем полезна дизайнеру</b><p>${b.u}</p></div>${b.n?'<p class="note">В книге упоминаются наркотики. Их незаконное потребление вредит здоровью, а незаконный оборот запрещён и влечёт ответственность.</p>':''}<div class="go">${b.y?`<a target="_blank" rel="noopener" href="${Y+b.y}">Яндекс Книги${b.yn?', '+b.yn:''}</a>`:''}${b.l?`<a target="_blank" rel="noopener" href="${L+b.l}">Литрес${b.ln?', '+b.ln:''}</a>`:''}<button data-my="${b.id}">${my.has(b.id)?'Убрать закладку':'Положить закладку'}</button></div>`);
 }
-document.addEventListener('click',e=>{const t=e.target.closest('[data-b],[data-my],[data-x],#lock,.go a');
+document.addEventListener('click',e=>{const t=e.target.closest('[data-b],[data-my],[data-x],#lock,.go a,footer a');
  if(e.target==card)return card.close();if(!t)return;
  if(t.id=='lock'){t.classList.add('ajar');setTimeout(()=>show('<div class="top"><img src="assets/klyuch.webp" alt="" width="104" height="91"><div><h3 id="ct">Запретная секция</h3><p>Нужен ключ</p></div></div><p style="margin:0">Дверца чуть приоткрылась, но дальше не пускает. Ключ к ней появится позже.</p><div class="go"><button data-x>Вернуться к полкам</button></div>'),650)}
  else if(t.dataset.b)open(by(t.dataset.b));
  else if(t.dataset.my){const id=t.dataset.my;my.has(id)?my.delete(id):my.add(id);save();$(`[data-b="${id}"]`).classList.toggle('my',my.has(id));open(by(id))}
  else if('x' in t.dataset)card.close();
- else if(TG&&t.href){e.preventDefault();TG.openLink(t.href)}
+ else if(TG&&t.href){e.preventDefault();t.host==='t.me'?TG.openTelegramLink(t.href):TG.openLink(t.href)}
 });
 // дверцы приоткрываются, пока шкаф листают, и закрываются, когда он замер
 let pk;addEventListener('scroll',()=>{const l=$('#lock'),q=l.getBoundingClientRect();if(q.top>innerHeight*.85||q.bottom<0)return;l.classList.add('peek');clearTimeout(pk);pk=setTimeout(()=>l.classList.remove('peek'),450)},{passive:true});
 card.addEventListener('close',()=>{$('#lock').classList.remove('ajar');TG&&TG.BackButton.hide()});
 }
 </script>
-<script src="intro.js?v=15"></script></body></html>
+<script src="intro.js?v=16"></script></body></html>
