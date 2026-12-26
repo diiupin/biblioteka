@@ -21,7 +21,8 @@ main::before{left:0}main::after{right:0;transform:scaleX(-1)}
 header{position:relative;z-index:4;margin:0 -14px;padding:calc(28px + env(safe-area-inset-top)) 16px 0;text-align:center;color:var(--gold);background:url(assets/wood.webp) 50%/600px}
 h1{margin:0;font:400 56px/.9 var(--head);letter-spacing:-.02em}
 header p{margin:8px 0 16px;color:var(--bg)}
-header img{display:block;margin:0 auto 6px;filter:drop-shadow(0 3px 4px rgba(12,3,0,.55))}
+header .friz{height:26px;margin:0 -16px 6px;background:url(assets/friz.webp) 50% 0/165px 26px repeat-x}
+header img{position:relative;display:block;margin:0 auto -1px;filter:drop-shadow(0 3px 4px rgba(12,3,0,.55))}
 header::after{content:"";display:block;height:88px;margin:0 -16px;background:url(assets/cornice.webp) 50% 0/820px 88px}
 /* подпись полки на балке */
 h2{position:relative;z-index:2;display:grid;place-items:center;height:84px;margin:0;background:url(assets/board.webp) 0 0/900px 84px}
@@ -72,7 +73,7 @@ h3{margin:0 0 8px;font:400 28px/1 var(--head);letter-spacing:-.01em;text-wrap:ba
 .top>div:last-child{padding-right:36px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main>
-<header><h1>Библиотека</h1><p id="cnt"></p><img src="assets/taksa.webp" alt="" width="168" height="75"></header>
+<header><h1>Библиотека</h1><p id="cnt"></p><img src="assets/taksa.webp?v=11" alt="" width="93" height="50"><div class="friz"></div></header>
 <div id="lib"></div>
 <section><h2><span>Запретная секция</span></h2>
 <button class="lock" id="lock" aria-label="Запретная секция, пока закрыта"><img src="assets/door-l.webp?v=9" alt=""><img src="assets/door-r.webp?v=9" alt=""></button></section>
@@ -81,7 +82,7 @@ h3{margin:0 0 8px;font:400 28px/1 var(--head);letter-spacing:-.01em;text-wrap:ba
 <dialog id="card" aria-labelledby="ct"></dialog>
 <script>
 // самообновление: при каждой правке увеличить число здесь и в version.txt
-const V='10';
+const V='11';
 fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():V).then(n=>{n=n.trim();if(!/^\d+$/.test(n)||+n<=+V)return;try{if(sessionStorage.getItem('dsu-v')==n)return;sessionStorage.setItem('dsu-v',n)}catch(e){return}location.replace(location.pathname+'?v='+n+location.hash)}).catch(()=>{});
 </script>
 <script src="books.js?v=9"></script>
